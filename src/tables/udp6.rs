@@ -1,8 +1,10 @@
 use super::fetch_buffer;
-use crate::{Connection, Process, Protocol};
+use crate::models::{Connection, Process, Protocol};
 use std::collections::HashMap;
 use std::net::{IpAddr, Ipv6Addr, SocketAddr};
-use windows_sys::Win32::NetworkManagement::IpHelper::{GetExtendedUdpTable, MIB_UDP6ROW_OWNER_PID, UDP_TABLE_OWNER_PID};
+use windows_sys::Win32::NetworkManagement::IpHelper::{
+    GetExtendedUdpTable, MIB_UDP6ROW_OWNER_PID, UDP_TABLE_OWNER_PID,
+};
 use windows_sys::Win32::Networking::WinSock::AF_INET6;
 
 pub fn fetch_table() -> Vec<u32> {

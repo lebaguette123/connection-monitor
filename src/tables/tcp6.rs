@@ -1,5 +1,5 @@
 use super::fetch_buffer;
-use crate::{Connection, PortState, Process, Protocol};
+use crate::models::{Connection, PortState, Process, Protocol};
 use std::collections::HashMap;
 use std::net::{IpAddr, Ipv6Addr, SocketAddr};
 use windows_sys::Win32::NetworkManagement::IpHelper::{

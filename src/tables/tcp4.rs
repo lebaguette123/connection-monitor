@@ -1,5 +1,5 @@
 use super::fetch_buffer;
-use crate::{Connection, PortState, Process, Protocol};
+use crate::models::{Connection, PortState, Process, Protocol};
 use std::collections::HashMap;
 use std::net::{IpAddr, Ipv4Addr, SocketAddr};
 use windows_sys::Win32::NetworkManagement::IpHelper::{
@@ -7,14 +7,13 @@ use windows_sys::Win32::NetworkManagement::IpHelper::{
 };
 use windows_sys::Win32::Networking::WinSock::AF_INET;
 
-pub fn fetch_table() -> Vec<u32>{
+pub fn fetch_table() -> Vec<u32> {
     fetch_buffer(|ptr, size| unsafe {
         // SAFETY: fetch_buffer passes either null with a size of 0 (the probe)
         // or a pointer valid for *size bytes.
         GetExtendedTcpTable(ptr, size, 0, AF_INET as u32, TCP_TABLE_OWNER_PID_ALL, 0)
     })
 }
-
 
 pub fn parse_table(buf: &[u32], processes: &HashMap<u32, String>) -> Vec<Connection> {
     let row_count = match buf.first() {
